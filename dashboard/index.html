@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<div class="shell">
+<header class="top">
+<div class="brand"><span class="mark" aria-hidden="true"></span><span class="brand-name">TOKEN RADAR</span><span class="tag">radar-2</span></div>
+<div class="top-meta"><span id="meta-date">Snapshot 2026-11-14</span><span>Source: DefiLlama protocol index</span><span>300 rows · 40 watchlist</span></div>
+</header>
+<section class="lede">
+<div>
+<h1>Which pre-token protocol is worth farming next?</h1>
+<p>Every protocol below records no token yet. Each is scored by one model built only from the frozen snapshot — TVL, 7-day growth, time listed with no token, and chain count — and each carries a concrete farm plan with costs and times. Implied value is this entry&rsquo;s estimate, not a price and not a promise of a launch.</p>
+<p class="note">Watchlist = the floor: TVL at or above $50M with no token on record. The early radar adds 260 pre-token protocols beyond the watchlist, by TVL. Protocols whose token already trades sit on their own tab, valued by market cap.</p>
+</div>
+<div class="facts" id="facts"></div>
+</section>
+<section class="panel model">
+<h2>How implied value is computed</h2>
+<div class="formula">implied = round( TVL &times; 0.25 &times; growth &times; maturity &times; chains &times; product )</div>
+<div class="formula-lines">
+<p><b>growth</b> = 1 + clamp(7d change, &minus;60%, +120%) / 100 &times; 0.5</p>
+<p><b>maturity</b> = age curve over days listed: 0.55&ndash;0.70 in the first 90 days, 0.70&ndash;0.85 to one year, 0.85&ndash;1.00 after that; unknown age counts as 365 days (0.85)</p>
+<p><b>chains</b> = 0.92 for 1 chain, 0.97 for 2, 1.00 for 3, 1.04 for 4, 1.07 for 5, 1.10 for 6 or more</p>
+<p><b>product</b> = 1.00 for a standalone protocol, 0.01 for a wrapped, bridged or staked product (Bridge, Canonical Bridge, Cross Chain Bridge, Liquid Staking, Liquid Restaking, Restaked BTC) — it wraps a token that already trades, so it is not a standalone launch</p>
+<p>No protocol name is special-cased. The same function scores every row, and the detail drawer shows the full breakdown for the row you open.</p>
+</div>
+</section>
+<div class="controls" id="controls">
+<div class="field"><label for="q">Search</label><input type="search" id="q" placeholder="Name, slug, category or chain" autocomplete="off"></div>
+<div class="field"><label for="category">Category</label><select id="category"><option value="all">All categories</option></select></div>
+<div class="field"><label for="chain">Chain</label><select id="chain"><option value="all">All chains</option></select></div>
+<div class="field"><label for="minTvl">Min TVL</label><select id="minTvl"><option value="0">Any TVL</option><option value="50000000">$50M+</option><option value="100000000">$100M+</option><option value="500000000">$500M+</option><option value="1000000000">$1B+</option></select></div>
+<label class="check"><input type="checkbox" id="watchOnly"> Watchlist only</label>
+<div class="tabs" role="group" aria-label="Token status"><button type="button" id="tabPre" aria-pressed="true">Pre-token</button><button type="button" id="tabLive" aria-pressed="false">Live token</button></div>
+<span class="count" id="count"></span>
+</div>
+<main id="board" tabindex="-1" aria-busy="true"></main>
+<footer class="foot">Data: DefiLlama protocol snapshot, frozen 2026-11-14. A protocol &ldquo;records no token&rdquo; means its DefiLlama record carries none — the record is not proof it has none. Farm plans are estimates from the snapshot&rsquo;s own figures; check the protocol&rsquo;s own page before moving funds.</footer>
+</div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle"></aside>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
